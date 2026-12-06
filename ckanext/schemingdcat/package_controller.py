@@ -11,6 +11,10 @@ import sys
 FACET_OPERATOR_PARAM_NAME = '_facet_operator'
 FACET_SORT_PARAM_NAME = '_%s_sort'
 
+
+# Context flags that tell ckanext-doi to leave a dataset alone.
+DOI_CONTEXT_FLAGS = ('_skip_doi_create', '_skip_doi_update')
+
 log = logging.getLogger(__name__)
 
 
@@ -300,10 +304,14 @@ class PackageController():
             return
 
         try:
-            toolkit.get_action('package_patch')(
-                {'ignore_auth': True, 'user': context.get('user')},
-                patch_data,
-            )
+            patch_context = {'ignore_auth': True, 'user': context.get('user')}
+            # Keep the caller's DOI instructions: without them the inner
+            # package_patch makes ckanext-doi reserve and register a DOI for
+            # a dataset whose creator asked it not to.
+            for flag in DOI_CONTEXT_FLAGS:
+                if context.get(flag):
+                    patch_context[flag] = context[flag]
+            toolkit.get_action('package_patch')(patch_context, patch_data)
             log.info(
                 '[_autofill_author_from_org] Set author to "%s" for dataset %s',
                 org_title,

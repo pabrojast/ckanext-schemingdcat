@@ -213,6 +213,33 @@ dataset_fields:
     fr: "Conserve l'URL du DOI du document. Renseigné après la récupération des métadonnées, mais modifiable."
   form_group_id: identification
 
+# UNESCO DOI opt-out (O): records of software or data published by others, or
+# that already have their own DOI, can ask ckanext-doi not to assign one.
+- field_name: doi_opt_out
+  label:
+    en: UNESCO DOI
+    es: DOI de UNESCO
+    fr: DOI de l'UNESCO
+  preset: select
+  form_include_blank_choice: False
+  required: False
+  choices:
+  - label:
+      en: Assign a UNESCO DOI
+      es: Asignar un DOI de UNESCO
+      fr: Attribuer un DOI de l'UNESCO
+    value: "false"
+  - label:
+      en: Do not assign a DOI
+      es: No asignar DOI
+      fr: Ne pas attribuer de DOI
+    value: "true"
+  help_text:
+    en: Choose "Do not assign a DOI" when the record describes software or data published by others, or when it already has its own DOI. A DOI that is already published is kept.
+    es: Elige "No asignar DOI" cuando la ficha describe software o datos publicados por otros, o cuando ya tiene su propio DOI. Un DOI que ya está publicado se mantiene.
+    fr: Choisissez « Ne pas attribuer de DOI » lorsque la fiche décrit un logiciel ou des données publiés par d'autres, ou lorsqu'elle a déjà son propre DOI. Un DOI déjà publié est conservé.
+  form_group_id: identification
+
 # Auto Citation (auto-generated from metadata)
 - field_name: citation
   label:
